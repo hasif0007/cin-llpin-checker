@@ -1,7 +1,31 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ledger-canvas: #F7F5F0;
+  --color-ledger-surface: #FFFFFF;
+  --color-ledger-subtle: #FBF9F5;
+  --color-ledger-border: #E4DFD4;
+  --color-ledger-border-strong: #CFC7B8;
+  --color-ledger-ink: #162620;
+  --color-ledger-ink-hover: #21372F;
+  --color-ledger-muted: #4E5A54;
+  --color-ledger-brass: #9A6B25;
+  --color-ledger-valid-text: #1F6B48;
+  --color-ledger-valid-bg: #ECF6F0;
+  --color-ledger-valid-border: #C7E3D2;
+  --color-ledger-warn-text: #8A5A10;
+  --color-ledger-warn-bg: #FDF5E3;
+  --color-ledger-warn-border: #EBD399;
+  --color-ledger-invalid-text: #9B2C2C;
+  --color-ledger-invalid-bg: #FDF0EF;
+  --color-ledger-invalid-border: #ECC8C5;
+}
+
 @layer base {
+  html,
   body {
+    background-color: #F7F5F0;
+    color: #162620;
     font-family:
       ui-sans-serif,
       system-ui,
@@ -12,6 +36,11 @@
       "Helvetica Neue",
       Arial,
       sans-serif;
+  }
+
+  ::selection {
+    background-color: #EBD399;
+    color: #162620;
   }
 
   code,

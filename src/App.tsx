@@ -30,21 +30,26 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-ledger-canvas text-ledger-ink">
+      {/* Crisp 3px deep forest top bar with short muted brass highlight */}
+      <div className="flex h-[3px] w-full bg-ledger-ink" aria-hidden="true">
+        <div className="h-full w-20 bg-ledger-brass sm:w-28" />
+      </div>
+
       <div className="mx-auto max-w-6xl px-3.5 py-5 sm:px-6 sm:py-8 lg:px-8">
-        <header className="mb-5 sm:mb-6">
+        <header className="mb-5 border-b border-ledger-border pb-4 sm:mb-6 sm:pb-5">
           <div className="flex flex-wrap items-start justify-between gap-2.5 sm:items-baseline">
             <div className="min-w-0">
-              <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+              <h1 className="text-xl font-semibold tracking-tight text-ledger-ink sm:text-2xl">
                 Indian CIN &amp; LLPIN Checker
               </h1>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1 text-sm leading-relaxed text-ledger-muted">
                 Instant format validation, MCA code decoding, and bulk deduplication — 100% in your
                 browser.
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ledger-valid-border bg-ledger-valid-bg px-2.5 py-1 text-xs font-medium text-ledger-valid-text">
+              <span className="h-1.5 w-1.5 rounded-full bg-ledger-valid-text" />
               No backend · Private
             </span>
           </div>

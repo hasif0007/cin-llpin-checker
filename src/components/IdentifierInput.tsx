@@ -50,12 +50,12 @@ export function IdentifierInput({
   };
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs sm:p-5">
+    <section className="rounded-xl border border-ledger-border bg-ledger-surface p-3.5 sm:p-5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
-        <label htmlFor="id-input" className="text-sm font-medium text-slate-800">
+        <label htmlFor="id-input" className="text-sm font-medium text-ledger-ink">
           Paste one or more CINs / LLPINs
         </label>
-        <span className="text-xs text-slate-600 tabular-nums">
+        <span className="font-mono text-xs text-ledger-muted tabular-nums">
           {approxLines > 0
             ? `${approxLines.toLocaleString()} non-empty line${approxLines === 1 ? '' : 's'}`
             : 'One per line or comma-separated'}
@@ -72,7 +72,7 @@ export function IdentifierInput({
         autoCapitalize="characters"
         autoCorrect="off"
         placeholder={'e.g.\nU62013MH2023PTC411571\nU62011UW2026PTC200001\nAAA-1234'}
-        className="w-full resize-y rounded-lg border border-slate-300 bg-slate-50/60 px-3 py-2.5 font-mono text-base leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 sm:px-3.5 sm:text-sm"
+        className="w-full resize-y rounded-lg border border-ledger-border bg-ledger-surface px-3 py-2.5 font-mono text-base leading-relaxed text-ledger-ink tabular-nums placeholder:text-ledger-muted focus:border-ledger-brass focus:outline-none focus:ring-2 focus:ring-ledger-brass/30 sm:px-3.5 sm:text-sm"
       />
 
       <div className="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
@@ -81,7 +81,7 @@ export function IdentifierInput({
             type="button"
             onClick={onCheck}
             disabled={!value.trim() || isPending}
-            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:flex-none sm:py-2"
+            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-ledger-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ledger-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger-brass focus-visible:ring-offset-2 focus-visible:ring-offset-ledger-surface disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-0 sm:flex-none sm:py-2"
           >
             {isPending ? 'Checking…' : 'Check IDs'}
           </button>
@@ -89,7 +89,7 @@ export function IdentifierInput({
           <button
             type="button"
             onClick={() => onChange(SAMPLE_BATCH)}
-            className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 sm:min-h-0 sm:px-3 sm:py-2"
+            className="min-h-[42px] rounded-lg border border-ledger-border bg-ledger-surface px-3.5 py-2.5 text-sm font-medium text-ledger-ink transition hover:border-ledger-border-strong hover:bg-ledger-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger-brass focus-visible:ring-offset-2 focus-visible:ring-offset-ledger-surface sm:min-h-0 sm:px-3 sm:py-2"
           >
             Load sample
           </button>
@@ -98,16 +98,16 @@ export function IdentifierInput({
             <button
               type="button"
               onClick={onClear}
-              className="min-h-[42px] rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 sm:min-h-0 sm:py-2"
+              className="min-h-[42px] rounded-lg px-3 py-2.5 text-sm font-medium text-ledger-muted transition hover:bg-ledger-canvas hover:text-ledger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger-brass focus-visible:ring-offset-2 focus-visible:ring-offset-ledger-surface sm:min-h-0 sm:py-2"
             >
               Clear
             </button>
           )}
         </div>
 
-        <p className="hidden text-xs text-slate-600 sm:block">
+        <p className="hidden text-xs text-ledger-muted sm:block">
           Shortcut:{' '}
-          <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-700">
+          <kbd className="rounded border border-ledger-border bg-ledger-canvas px-1.5 py-0.5 font-mono text-[11px] font-medium text-ledger-ink">
             Ctrl/Cmd + Enter
           </kbd>
         </p>
